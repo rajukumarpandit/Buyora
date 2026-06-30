@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
 @source '../**/*.blade.php';
@@ -9,3 +11,94 @@
     --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
         'Segoe UI Symbol', 'Noto Color Emoji';
 }
+
+/* ==========================================================================
+   Sidebar Collapse & Custom CSS Tooltips
+   ========================================================================== */
+
+#sidebar.sidebar-collapsed #brand-text,
+#sidebar.sidebar-collapsed .menu-text,
+#sidebar.sidebar-collapsed .menu-chevron {
+    display: none !important;
+}
+
+#sidebar.sidebar-collapsed .brand-container {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    justify-content: center !important;
+}
+
+#sidebar.sidebar-collapsed nav {
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+}
+
+#sidebar.sidebar-collapsed nav a {
+    justify-content: center !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    position: relative;
+}
+
+#sidebar.sidebar-collapsed nav a svg {
+    margin-right: 0 !important;
+}
+
+/* Tooltip Base styling (Light Mode default) */
+#sidebar.sidebar-collapsed nav a::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    left: 100%;
+    margin-left: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    padding: 0.4rem 0.8rem;
+    background-color: #1e293b; /* slate-800 */
+    color: #ffffff;
+    font-size: 0.75rem;
+    font-weight: 600;
+    border-radius: 0.375rem;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease-in-out, visibility 0.15s ease-in-out;
+    pointer-events: none;
+    z-index: 100;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Tooltip Arrow */
+#sidebar.sidebar-collapsed nav a::before {
+    content: '';
+    position: absolute;
+    left: 100%;
+    margin-left: 0.375rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border-width: 4px;
+    border-style: solid;
+    border-color: transparent #1e293b transparent transparent;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.15s ease-in-out, visibility 0.15s ease-in-out;
+    pointer-events: none;
+    z-index: 100;
+}
+
+#sidebar.sidebar-collapsed nav a:hover::after,
+#sidebar.sidebar-collapsed nav a:hover::before {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Tooltip Dark Mode customizations */
+.dark #sidebar.sidebar-collapsed nav a::after {
+    background-color: #1e2235;
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    color: #f1f5f9;
+}
+
+.dark #sidebar.sidebar-collapsed nav a::before {
+    border-color: transparent #1e2235 transparent transparent;
+}
+
