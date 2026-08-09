@@ -41,7 +41,17 @@
         </div>
 
         <!-- Login Form -->
-        <form action="/login" method="POST" class="space-y-4">
+        @if ($errors->any())
+            <div class="p-4 mb-4 text-sm text-red-800 rounded-xl bg-red-50 dark:bg-red-950/20 dark:text-red-400 border border-red-200 dark:border-red-900/50" role="alert">
+                <ul class="list-disc list-inside space-y-1 font-medium">
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+        <form action="/admin/login" method="POST" class="space-y-4">
             @csrf
             <!-- Email Input -->
             <div class="space-y-1.5">

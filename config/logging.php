@@ -65,6 +65,14 @@ return [
             'replace_placeholders' => true,
         ],
 
+        // Product feature audit log
+        'product' => [
+            'driver' => 'single',
+            'path'   => storage_path('logs/product.log'),
+            'level'  => env('LOG_LEVEL', 'info'),
+            'replace_placeholders' => true,
+        ],
+
         'daily' => [
             'driver' => 'daily',
             'path' => storage_path('logs/laravel.log'),

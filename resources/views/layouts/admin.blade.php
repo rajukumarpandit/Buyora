@@ -14,6 +14,9 @@
             font-family: 'Outfit', sans-serif;
         }
     </style>
+    <!-- Toastr CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.css" />
+    @stack('styles')
 </head>
 <body class="h-full bg-slate-50 dark:bg-[#0f111a] text-slate-800 dark:text-slate-200 transition-colors duration-200">
     <!-- Sidebar Overlay for mobile -->
@@ -44,17 +47,25 @@
             <nav class="flex-1 overflow-y-auto px-4 py-6 space-y-1.5 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800">
                 <!-- Group 1: General -->
                 <div class="space-y-1">
-                    <!-- Dashboard Link -->
-                    <a href="/" data-tooltip="Dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
-                        <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4zM14 16a2 2 0 012-2h2a2 2 0 012 2v4a2 2 0 01-2 2h-2a2 2 0 01-2-2v-4z"/>
+                    <!-- Dashboard -->
+                    <a href="{{ route('dashboard') }}" class="group flex items-center px-4 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('dashboard') ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400' : 'text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800' }} transition-colors">
+                        <svg class="mr-3 flex-shrink-0 h-5 w-5 {{ request()->routeIs('dashboard') ? 'text-indigo-700 dark:text-indigo-400' : 'text-slate-400 group-hover:text-slate-500 dark:text-slate-500 dark:group-hover:text-slate-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
                         </svg>
-                        <span class="menu-text">Dashboard</span>
+                        Dashboard
+                    </a>
+
+                    <!-- Orders -->
+                    <a href="{{ route('orders.index') }}" class="group flex items-center px-4 py-2.5 text-sm font-semibold rounded-xl {{ request()->routeIs('orders.*') ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/10 dark:text-indigo-400' : 'text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800' }} transition-colors">
+                        <svg class="mr-3 flex-shrink-0 h-5 w-5 {{ request()->routeIs('orders.*') ? 'text-indigo-700 dark:text-indigo-400' : 'text-slate-400 group-hover:text-slate-500 dark:text-slate-500 dark:group-hover:text-slate-400' }}" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                        </svg>
+                        Orders
                     </a>
 
                     <!-- Category Dropdown Link -->
                     <div>
-                        <a href="#" data-toggle="submenu" data-target="submenu-category" data-tooltip="Category" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
+                        <a href="#" data-toggle="submenu" data-target="submenu-category" data-tooltip="Category" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium {{ request()->is('categories*') ? 'bg-indigo-50/50 dark:bg-indigo-950/10 text-indigo-600 dark:text-indigo-400 font-bold border-l-2 border-indigo-600 pl-2.5' : 'text-slate-700 dark:text-slate-300' }} hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
                             <div class="flex items-center gap-3">
                                 <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
@@ -65,15 +76,15 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </a>
-                        <div id="submenu-category" class="submenu-list pl-10 pr-2 py-1 space-y-1 hidden">
-                            <a href="/categories" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Category List</a>
-                            <a href="#" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Category</a>
+                        <div id="submenu-category" class="submenu-list pl-10 pr-2 py-1 space-y-1 {{ request()->is('categories*') ? '' : 'hidden' }}">
+                            <a href="/categories" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('categories') || request()->is('categories/trash') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Category List</a>
+                            <a href="{{ route('categories.create') }}" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('categories/create') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Category</a>
                         </div>
                     </div>
 
                     <!-- Brand Dropdown Link -->
                     <div>
-                        <a href="#" data-toggle="submenu" data-target="submenu-brand" data-tooltip="Brand" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
+                        <a href="#" data-toggle="submenu" data-target="submenu-brand" data-tooltip="Brand" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium {{ request()->is('brands*') ? 'bg-indigo-50/50 dark:bg-indigo-950/10 text-indigo-600 dark:text-indigo-400 font-bold border-l-2 border-indigo-600 pl-2.5' : 'text-slate-700 dark:text-slate-300' }} hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
                             <div class="flex items-center gap-3">
                                 <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
@@ -84,15 +95,53 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </a>
-                        <div id="submenu-brand" class="submenu-list pl-10 pr-2 py-1 space-y-1 hidden">
-                            <a href="#" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Brand List</a>
-                            <a href="#" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Brand</a>
+                        <div id="submenu-brand" class="submenu-list pl-10 pr-2 py-1 space-y-1 {{ request()->is('brands*') ? '' : 'hidden' }}">
+                            <a href="/brands" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('brands') || request()->is('brands/trash') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Brand List</a>
+                            <a href="{{ route('brands.create') }}" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('brands/create') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Brand</a>
+                        </div>
+                    </div>
+
+                    <!-- Tax Dropdown Link -->
+                    <div>
+                        <a href="#" data-toggle="submenu" data-target="submenu-tax" data-tooltip="Tax" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium {{ request()->is('taxes*') ? 'bg-indigo-50/50 dark:bg-indigo-950/10 text-indigo-600 dark:text-indigo-400 font-bold border-l-2 border-indigo-600 pl-2.5' : 'text-slate-700 dark:text-slate-300' }} hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/>
+                                </svg>
+                                <span class="menu-text">Tax</span>
+                            </div>
+                            <svg class="menu-chevron w-4 h-4 transition-transform text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <div id="submenu-tax" class="submenu-list pl-10 pr-2 py-1 space-y-1 {{ request()->is('taxes*') ? '' : 'hidden' }}">
+                            <a href="/taxes" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('taxes') || request()->is('taxes/trash') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Tax List</a>
+                            <a href="{{ route('taxes.create') }}" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('taxes/create') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Tax</a>
+                        </div>
+                    </div>
+
+                    <!-- Commission Dropdown Link -->
+                    <div>
+                        <a href="#" data-toggle="submenu" data-target="submenu-commission" data-tooltip="Commission" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium {{ request()->is('commissions*') ? 'bg-indigo-50/50 dark:bg-indigo-950/10 text-indigo-600 dark:text-indigo-400 font-bold border-l-2 border-indigo-600 pl-2.5' : 'text-slate-700 dark:text-slate-300' }} hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
+                            <div class="flex items-center gap-3">
+                                <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="menu-text">Commission</span>
+                            </div>
+                            <svg class="menu-chevron w-4 h-4 transition-transform text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </a>
+                        <div id="submenu-commission" class="submenu-list pl-10 pr-2 py-1 space-y-1 {{ request()->is('commissions*') ? '' : 'hidden' }}">
+                            <a href="/commissions" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('commissions') || request()->is('commissions/trash') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Commission List</a>
+                            <a href="{{ route('commissions.create') }}" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('commissions/create') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Commission</a>
                         </div>
                     </div>
 
                     <!-- Attribute Dropdown Link -->
                     <div>
-                        <a href="#" data-toggle="submenu" data-target="submenu-attribute" data-tooltip="Attribute" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
+                        <a href="#" data-toggle="submenu" data-target="submenu-attribute" data-tooltip="Attribute" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium {{ request()->is('attributes*') ? 'bg-indigo-50/50 dark:bg-indigo-950/10 text-indigo-600 dark:text-indigo-400 font-bold border-l-2 border-indigo-600 pl-2.5' : 'text-slate-700 dark:text-slate-300' }} hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
                             <div class="flex items-center gap-3">
                                 <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/>
@@ -103,28 +152,28 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </a>
-                        <div id="submenu-attribute" class="submenu-list pl-10 pr-2 py-1 space-y-1 hidden">
-                            <a href="#" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Attribute List</a>
-                            <a href="#" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Attribute</a>
+                        <div id="submenu-attribute" class="submenu-list pl-10 pr-2 py-1 space-y-1 {{ request()->is('attributes*') ? '' : 'hidden' }}">
+                            <a href="/attributes" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('attributes') || request()->is('attributes/trash') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Attribute List</a>
+                            <a href="{{ route('attributes.create') }}" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('attributes/create') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Attribute</a>
                         </div>
                     </div>
 
-                    <!-- Proudct Dropdown Link -->
+                    <!-- Product Dropdown Link -->
                     <div>
-                        <a href="#" data-toggle="submenu" data-target="submenu-product" data-tooltip="Product" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
+                        <a href="#" data-toggle="submenu" data-target="submenu-product" data-tooltip="Product" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium {{ request()->is('products*') ? 'bg-indigo-50/50 dark:bg-indigo-950/10 text-indigo-600 dark:text-indigo-400 font-bold border-l-2 border-indigo-600 pl-2.5' : 'text-slate-700 dark:text-slate-300' }} hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
                             <div class="flex items-center gap-3">
                                 <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
                                 </svg>
-                                <span class="menu-text">Proudct</span>
+                                <span class="menu-text">Product</span>
                             </div>
-                            <svg class="menu-chevron w-4 h-4 transition-transform text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <svg class="menu-chevron w-4 h-4 transition-transform text-slate-400 group-hover:text-indigo-505" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </a>
-                        <div id="submenu-product" class="submenu-list pl-10 pr-2 py-1 space-y-1 hidden">
-                            <a href="#" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Product List</a>
-                            <a href="#" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Product</a>
+                        <div id="submenu-product" class="submenu-list pl-10 pr-2 py-1 space-y-1 {{ request()->is('products*') ? '' : 'hidden' }}">
+                            <a href="/products" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('products') || request()->is('products/trash') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Product List</a>
+                            <a href="{{ route('products.create') }}" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('products/create') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Add Product</a>
                         </div>
                     </div>
 
@@ -226,7 +275,7 @@
                     <p class="menu-text px-3 text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">Settings</p>
                     
                     <!-- Users Link -->
-                    <a href="#" data-tooltip="Users" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
+                    <a href="{{ route('users.index') }}" data-tooltip="Users" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] font-medium {{ request()->is('users*') ? 'bg-indigo-50/50 dark:bg-indigo-950/10 text-indigo-600 dark:text-indigo-400 font-bold border-l-2 border-indigo-600 pl-2.5' : 'text-slate-700 dark:text-slate-300' }} hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
                         <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"/>
                         </svg>
@@ -235,7 +284,7 @@
 
                     <!-- Roles Link -->
                     <div>
-                        <a href="#" data-toggle="submenu" data-target="submenu-roles" data-tooltip="Roles and Permission" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
+                        <a href="#" data-toggle="submenu" data-target="submenu-roles" data-tooltip="Roles and Permission" class="flex items-center justify-between w-full px-3 py-2.5 rounded-lg text-[15px] font-medium {{ request()->is('roles*') ? 'bg-indigo-50/50 dark:bg-indigo-950/10 text-indigo-600 dark:text-indigo-400 font-bold border-l-2 border-indigo-600 pl-2.5' : 'text-slate-700 dark:text-slate-300' }} hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
                             <div class="flex items-center gap-3">
                                 <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
@@ -246,11 +295,19 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
                         </a>
-                        <div id="submenu-roles" class="submenu-list pl-10 pr-2 py-1 space-y-1 hidden">
-                            <a href="#" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Role List</a>
-                            <a href="#" class="block px-3 py-2 text-[14px] font-medium rounded-lg text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Permissions</a>
+                        <div id="submenu-roles" class="submenu-list pl-10 pr-2 py-1 space-y-1 {{ request()->is('roles*') ? '' : 'hidden' }}">
+                            <a href="{{ route('roles.index') }}" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('roles') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Role List</a>
+                            <a href="{{ route('roles.create') }}" class="block px-3 py-2 text-[14px] font-medium rounded-lg {{ request()->is('roles/create') ? 'text-indigo-600 dark:text-indigo-400 font-bold' : 'text-slate-600 dark:text-slate-400' }} hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Permissions</a>
                         </div>
                     </div>
+
+                    <!-- Activity Logs Link -->
+                    <a href="{{ route('activity-logs.index') }}" data-tooltip="Activity Logs" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] font-medium {{ request()->is('activity-logs*') ? 'bg-indigo-50/50 dark:bg-indigo-950/10 text-indigo-600 dark:text-indigo-400 font-bold border-l-2 border-indigo-600 pl-2.5' : 'text-slate-700 dark:text-slate-300' }} hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
+                        <svg class="w-5 h-5 shrink-0 text-slate-400 group-hover:text-indigo-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="menu-text">Activity Logs</span>
+                    </a>
 
                     <!-- Settings Link -->
                     <a href="#" data-tooltip="Settings" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[15px] font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/50 hover:text-indigo-600 dark:hover:text-indigo-400 group transition-all">
@@ -270,7 +327,7 @@
             <header class="flex items-center justify-between h-16 px-6 bg-white border-b border-slate-200 dark:bg-[#161925] dark:border-slate-800 shrink-0">
                 <!-- Left: Toggle Menu Button -->
                 <div class="flex items-center gap-4">
-                    <button onclick="toggleSidebar()" class="p-2 border border-slate-200 dark:border-slate-800 text-slate-650 dark:text-slate-400 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
+                    <button onclick="toggleSidebar()" class="p-2 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
                         </svg>
@@ -305,7 +362,9 @@
                     <!-- User Profile Dropdown -->
                     <div class="relative">
                         <button id="user-menu-button" class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
-                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-sm tracking-tight">JD</span>
+                            <span class="flex items-center justify-center w-8 h-8 rounded-full bg-indigo-500 text-white font-bold text-sm tracking-tight">
+                                {{ strtoupper(substr(auth()->user()->name ?? 'JD', 0, 2)) }}
+                            </span>
                             <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
                             </svg>
@@ -314,10 +373,12 @@
                         <!-- User Profile Card Dropdown Menu -->
                         <div id="user-menu-dropdown" class="absolute right-0 mt-2.5 w-64 bg-white dark:bg-[#161925] border border-slate-200 dark:border-slate-800 rounded-xl shadow-lg ring-1 ring-black/5 py-2 hidden z-50 animate-fade-in">
                             <div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3">
-                                <span class="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-500 text-white font-bold text-base tracking-tight">JD</span>
+                                <span class="flex items-center justify-center w-10 h-10 rounded-full bg-indigo-500 text-white font-bold text-base tracking-tight">
+                                    {{ strtoupper(substr(auth()->user()->name ?? 'JD', 0, 2)) }}
+                                </span>
                                 <div class="min-w-0">
-                                    <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">Super Admin</p>
-                                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">admin@zyrocart.com</p>
+                                    <p class="text-sm font-semibold text-slate-900 dark:text-white truncate">{{ auth()->user()->name ?? 'Super Admin' }}</p>
+                                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">{{ auth()->user()->email ?? 'admin@zyrocart.com' }}</p>
                                 </div>
                             </div>
                             <div class="py-1">
@@ -336,12 +397,15 @@
                                 </a>
                             </div>
                             <div class="border-t border-slate-200 dark:border-slate-800 py-1">
-                                <a href="#" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors">
+                                <a href="#" onclick="event.preventDefault(); document.getElementById('logout-form').submit();" class="flex items-center gap-2.5 px-4 py-2.5 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-950/20 transition-colors">
                                     <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
                                     </svg>
                                     Logout
                                 </a>
+                                <form id="logout-form" action="{{ route('logout') }}" method="POST" class="hidden">
+                                    @csrf
+                                </form>
                             </div>
                         </div>
                     </div>
@@ -351,6 +415,24 @@
             <!-- Main Content Area -->
             <main class="flex-1 overflow-y-auto px-6 py-8">
                 <div class="max-w-7xl mx-auto space-y-6">
+                    @if (session('success'))
+                        <div class="p-4 mb-4 text-sm text-emerald-800 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-900/50 shadow-sm flex items-center gap-2 animate-fade-in" role="alert">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            <span class="font-bold">{{ session('success') }}</span>
+                        </div>
+                    @endif
+
+                    @if (session('error'))
+                        <div class="p-4 mb-4 text-sm text-red-800 rounded-xl bg-red-50 dark:bg-red-950/20 dark:text-red-400 border border-red-200 dark:border-red-900/50 shadow-sm flex items-center gap-2 animate-fade-in" role="alert">
+                            <svg class="w-5 h-5 text-red-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+                            </svg>
+                            <span class="font-bold">{{ session('error') }}</span>
+                        </div>
+                    @endif
+
                     @yield('content')
                 </div>
             </main>
@@ -365,5 +447,37 @@
             </footer>
         </div>
     </div>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Toastr JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/toastr.js/latest/toastr.min.js"></script>
+    <!-- SweetAlert2 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <!-- Initialize Toastr with options and handle Laravel Flash Messages -->
+    <script>
+        $(document).ready(function() {
+            toastr.options = {
+                "closeButton": true,
+                "progressBar": true,
+                "positionClass": "toast-top-right",
+                "timeOut": "3000",
+                "extendedTimeOut": "1000",
+                "showEasing": "swing",
+                "hideEasing": "linear",
+                "showMethod": "fadeIn",
+                "hideMethod": "fadeOut"
+            };
+
+            @if(session('success'))
+                toastr.success("{{ session('success') }}");
+            @endif
+
+            @if(session('error'))
+                toastr.error("{{ session('error') }}");
+            @endif
+        });
+    </script>
+    @stack('scripts')
 </body>
 </html>
